@@ -1071,3 +1071,236 @@ dialog::backdrop {
 @media (max-width: 700px) {
   .adult-lists { grid-template-columns: 1fr; }
 }
+
+/* Ajuste exclusivo de la sección de colaboración familiar */
+#colaboracion .contribution-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px 45px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#colaboracion .contribution-card p {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+#colaboracion .contribution-card .badge {
+    display: inline-block;
+    width: auto;
+    min-width: 230px;
+    max-width: 100%;
+    padding: 14px 25px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#colaboracion .contribution-card h3 {
+    margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+    #colaboracion .contribution-card {
+        padding: 25px 18px;
+    }
+
+    #colaboracion .contribution-card .badge {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* Presentación de la cuota del almuerzo navideño */
+#colaboracion .contribution-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+
+#colaboracion .contribution-heading h2 {
+    width: 100%;
+    text-align: center;
+}
+
+#colaboracion .contribution-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px 45px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#colaboracion .contribution-card p {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+#colaboracion .contribution-card .badge {
+    display: inline-block;
+    width: auto;
+    min-width: 230px;
+    padding: 14px 25px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    #colaboracion .contribution-card {
+        padding: 25px 18px;
+    }
+
+    #colaboracion .contribution-card .badge {
+        min-width: 0;
+        width: 100%;
+    }
+}
+/* AJUSTES_VISUALES_TITULOS_SINPE */
+.titulo-navideno-centrado {
+    display: block;
+    width: 100%;
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sinpe-destacado-dorado {
+    display: inline-block;
+    color: #f2c45b !important;
+    font-size: clamp(1.8rem, 4vw, 2.5rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 12px 24px;
+    margin: 10px auto;
+    border: 1px solid #d6aa45;
+    border-radius: 12px;
+    background: rgba(20, 55, 39, 0.9);
+    text-shadow: 0 0 12px rgba(242, 196, 91, 0.35);
+}
+
+/* AJUSTE DIRECTO DE TITULOS Y SINPE */
+.section-heading,
+.section-heading h1,
+.section-heading h2,
+.section-heading h3 {
+    text-align: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+#colaboracion .contribution-card h3:last-of-type {
+    color: #f2c45b !important;
+    font-size: clamp(2rem, 5vw, 2.8rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px !important;
+    background: #173d2c !important;
+    border: 2px solid #d6aa45 !important;
+    border-radius: 14px !important;
+    padding: 16px 28px !important;
+    text-shadow: 0 0 12px rgba(242,196,91,.45) !important;
+    display: inline-block !important;
+    margin: 12px auto !important;
+}
+
+/* Tarjeta de Navidad en familia: contenido centrado */
+#eventsList {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#eventsList .event-card {
+    text-align: center;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#eventsList .event-date {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: .85rem;
+}
+
+#eventsList .event-card h3 {
+    text-align: center;
+    margin: 8px 0 18px;
+    width: 100%;
+}
+
+#eventsList .event-meta {
+    text-align: center;
+    line-height: 1.9;
+    margin-bottom: 12px;
+    font-size: .95rem;
+}
+
+#eventsList .event-card p {
+    text-align: center;
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 8px auto 0;
+}
+
+/* Tarjeta de Navidad en familia: contenido centrado */
+#eventsList {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#eventsList .event-card {
+    text-align: center;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#eventsList .event-date {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: .85rem;
+}
+
+#eventsList .event-card h3 {
+    text-align: center;
+    margin: 8px 0 18px;
+    width: 100%;
+}
+
+#eventsList .event-meta {
+    text-align: center;
+    line-height: 1.9;
+    margin-bottom: 12px;
+    font-size: .95rem;
+}
+
+#eventsList .event-card p {
+    text-align: center;
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 8px auto 0;
+}

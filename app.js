@@ -31,7 +31,7 @@ function escapeHtml(s = "") {
 }
 
 // ============================================
-// MÚSICA NAVIDEÑA
+// MÃšSICA NAVIDEÃ‘A
 // ============================================
 
 function setupBackgroundMusic() {
@@ -56,20 +56,20 @@ function setupBackgroundMusic() {
           document.removeEventListener("keydown", startMusic);
         })
         .catch(() => {
-          // El navegador puede bloquear la reproducción automática.
-          // Se volverá a intentar cuando el usuario interactúe.
+          // El navegador puede bloquear la reproducciÃ³n automÃ¡tica.
+          // Se volverÃ¡ a intentar cuando el usuario interactÃºe.
         });
     }
   };
 
-  // Primer intento de reproducción automática.
+  // Primer intento de reproducciÃ³n automÃ¡tica.
   startMusic();
 
   // Si el navegador lo bloquea, se intenta al primer contacto.
   document.addEventListener("pointerdown", startMusic);
   document.addEventListener("keydown", startMusic);
 
-  // Detener la música al abandonar la página.
+  // Detener la mÃºsica al abandonar la pÃ¡gina.
   window.addEventListener("pagehide", () => {
     music.pause();
     music.currentTime = 0;
@@ -112,16 +112,13 @@ function renderEvents() {
     <article class="event-card">
       <div class="event-date">${dateLabel}</div>
       <h3>${escapeHtml(e.title)}</h3>
-      <div class="event-meta">
-        ◷ 12:00 m.<br>
-        ⌖ Casa de la Tita Mayra
-      </div>
+      <div class="event-meta"><strong>Hora:</strong> 12:00 p.m.<br><strong>Lugar:</strong> Casa de la Tita Mayra</div>
       <p>${escapeHtml(e.description)}</p>
     </article>
   `;
 }
 // ============================================
-// FOTOGRAFÍAS
+// FOTOGRAFÃAS
 // ============================================
 
 const photoInput = $("#photoInput");
@@ -146,8 +143,8 @@ photoInput?.addEventListener("change", async () => {
     renderGallery();
 
   } catch (error) {
-    console.error("Error al guardar las fotografías:", error);
-    alert("No se pudieron procesar algunas fotografías.");
+    console.error("Error al guardar las fotografÃ­as:", error);
+    alert("No se pudieron procesar algunas fotografÃ­as.");
 
   } finally {
     photoInput.value = "";
@@ -207,7 +204,7 @@ function renderGallery() {
 
   if (!photos.length) {
     root.innerHTML =
-      '<div class="empty-state">📷<br>Este álbum espera sus primeras fotografías.</div>';
+      '<div class="empty-state">ðŸ“·<br>Este Ã¡lbum espera sus primeras fotografÃ­as.</div>';
     return;
   }
 
@@ -220,7 +217,7 @@ function renderGallery() {
     img.title = "Haz clic para eliminar";
 
     img.addEventListener("click", () => {
-      if (confirm("¿Eliminar esta fotografía?")) {
+      if (confirm("Â¿Eliminar esta fotografÃ­a?")) {
         write(
           "ugalde_photos",
           photos.filter(x => x.id !== p.id)
@@ -236,7 +233,7 @@ function renderGallery() {
 }
 
 // ============================================
-// BUZÓN MÁGICO: VIAJE AL POLO NORTE
+// BUZÃ“N MÃGICO: VIAJE AL POLO NORTE
 // ============================================
 
 function animateLetter() {
@@ -250,7 +247,7 @@ function animateLetter() {
   const start = mailbox.getBoundingClientRect();
   journey.classList.add("active");
 
-  if (message) message.textContent = "Enviando carta al Polo Norte…";
+  if (message) message.textContent = "Enviando carta al Polo Norteâ€¦";
 
   const destination = journey.querySelector(".journey-destination");
   const end = destination.getBoundingClientRect();
@@ -299,7 +296,7 @@ $("#letterForm")?.addEventListener("submit", async ev => {
 
   if (!file) {
     $("#letterMessage").textContent =
-      "Por favor, seleccioná una imagen de la carta.";
+      "Por favor, seleccionÃ¡ una imagen de la carta.";
     return;
   }
 
@@ -325,16 +322,16 @@ $("#letterForm")?.addEventListener("submit", async ev => {
     renderLetters();
 
     $("#letterMessage").textContent =
-      "✨ ¡Tu carta emprendió su viaje al Polo Norte!";
+      "âœ¨ Â¡Tu carta emprendiÃ³ su viaje al Polo Norte!";
 
     form.reset();
 
-    // Iniciar el viaje después de guardar la carta.
+    // Iniciar el viaje despuÃ©s de guardar la carta.
     animateLetter();
 
   } catch (error) {
     $("#letterMessage").textContent =
-      "No pudimos procesar la carta. Inténtalo nuevamente.";
+      "No pudimos procesar la carta. IntÃ©ntalo nuevamente.";
 
     console.error(error);
   }
@@ -350,97 +347,15 @@ function renderLetters() {
     const card = document.createElement("div");
     card.className = "letter-item";
     card.innerHTML = `
-      <strong>✉️ ${escapeHtml(l.child)}</strong>
+      <strong>âœ‰ï¸ ${escapeHtml(l.child)}</strong>
       <img src="${l.data}" alt="Carta de ${escapeHtml(l.child)}">
-      <p class="small-note">Carta enviada al Polo Norte ✨</p>
+      <p class="small-note">Carta enviada al Polo Norte âœ¨</p>
     `;
     root.appendChild(card);
   });
 }
 // ============================================
-// AMIGO SECRETO
-// ============================================
-
-let declinedAdults = read("ugalde_declined_adults", []);
-
-$("#adultForm")?.addEventListener("submit", ev => {
-  ev.preventDefault();
-
-  const form = ev.currentTarget;
-  const name = form.elements.adult.value.trim();
-  const budget = form.elements.budget.value.trim();
-
-  if (!name || !budget) return;
-
-  if (adults.some(a => a.name.toLowerCase() === name.toLowerCase())) {
-    $("#adultMessage").textContent = "Ese nombre ya está inscrito.";
-    return;
-  }
-
-  declinedAdults = declinedAdults.filter(
-    n => n.toLowerCase() !== name.toLowerCase()
-  );
-  write("ugalde_declined_adults", declinedAdults);
-
-  adults.push({ id: makeId(), name, budget });
-  write("ugalde_adults", adults);
-
-  form.reset();
-  $("#adultMessage").textContent =
-    "Tu participación quedó anotada en este dispositivo.";
-
-  renderAdults();
-});
-
-$("#declineAdultBtn")?.addEventListener("click", () => {
-  const name = $("#adultForm")?.elements.adult.value.trim();
-
-  if (!name) {
-    $("#adultMessage").textContent = "Escribí tu nombre para registrar tu decisión.";
-    return;
-  }
-
-  adults = adults.filter(a => a.name.toLowerCase() !== name.toLowerCase());
-  write("ugalde_adults", adults);
-
-  if (!declinedAdults.some(n => n.toLowerCase() === name.toLowerCase())) {
-    declinedAdults.push(name);
-  }
-
-  write("ugalde_declined_adults", declinedAdults);
-  $("#adultForm").reset();
-  $("#adultMessage").textContent = "Tu decisión quedó anotada en este dispositivo.";
-  renderAdults();
-});
-
-function renderAdults() {
-  const participants = $("#adultsList");
-  const declined = $("#declinedList");
-
-  if (participants) {
-    participants.innerHTML = "";
-    adults.forEach(a => {
-      const item = document.createElement("div");
-      item.className = "participant";
-      item.textContent = "🎁 " + a.name + (a.budget ? " · " + a.budget : "");
-      participants.appendChild(item);
-    });
-    if (!adults.length) participants.textContent = "Aún no hay registros en este dispositivo.";
-  }
-
-  if (declined) {
-    declined.innerHTML = "";
-    declinedAdults.forEach(name => {
-      const item = document.createElement("div");
-      item.className = "participant";
-      item.textContent = "🌟 " + name;
-      declined.appendChild(item);
-    });
-    if (!declinedAdults.length) declined.textContent = "Aún no hay registros en este dispositivo.";
-  }
-}
-// ============================================
-// MENÚ DE NAVEGACIÓN
+// MENÃš DE NAVEGACIÃ“N
 // ============================================
 
 $("#menuToggle")?.addEventListener("click", () => {
@@ -454,7 +369,7 @@ $("#navLinks")?.querySelectorAll("a").forEach(a => {
 });
 
 // ============================================
-// INICIAR LA PÁGINA
+// INICIAR LA PÃGINA
 // ============================================
 
 setupBackgroundMusic();
@@ -466,3 +381,32 @@ renderAdults();
 
 
 
+
+// AJUSTES_TITULOS_NAVIDAD_SINPE
+(function () {
+    function aplicarAjustesNavidenos() {
+        const titulos = [
+            "Nuestro calendario navideño",
+            "El buzón mágico del Polo Norte",
+            "¡Santa viene a casa de la Tita Mayra!",
+            "Nuestros recuerdos"
+        ];
+
+        document.querySelectorAll("h1, h2, h3, h4").forEach(function (titulo) {
+            const texto = titulo.textContent.trim().replace(/\s+/g, " ");
+            if (titulos.includes(texto)) {
+                titulo.classList.add("titulo-navideno-centrado");
+            }
+
+            if (texto === "6058-4497") {
+                titulo.classList.add("sinpe-destacado-dorado");
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", aplicarAjustesNavidenos);
+    } else {
+        aplicarAjustesNavidenos();
+    }
+})();
